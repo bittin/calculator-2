@@ -691,10 +691,6 @@ impl Application for CosmicCalculator {
     }
 
     fn context_drawer<'a>(&'a self) -> Option<context_drawer::ContextDrawer<'a, Self::Message>> {
-        if !self.core.window.show_context {
-            return None;
-        }
-
         Some(match self.context_page {
             ContextPage::About => context_drawer::about(
                 &self.about,

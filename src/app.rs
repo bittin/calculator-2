@@ -9,7 +9,7 @@ use crate::fl;
 use cosmic::widget::RcElementWrapper;
 use cosmic::{
     Application, ApplicationExt, Element,
-    app::{Core, Task, context_drawer},
+    app::{Core, Task},
     cosmic_config,
     cosmic_config::Update,
     cosmic_theme,
@@ -97,7 +97,7 @@ pub enum MenuAction {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum Mode {
     Basic,
-    Scientific
+    Scientific,
 }
 
 impl menu::action::MenuAction for MenuAction {
@@ -131,7 +131,9 @@ impl CosmicCalculator {
 
         let label = match &message {
             Message::Number(num) => num.to_string(),
-            Message::Operator(operator) => operator.display(self.calculator.decimal_comma).to_string(),
+            Message::Operator(operator) => {
+                operator.display(self.calculator.decimal_comma).to_string()
+            }
             _ => String::new(),
         };
 
@@ -316,42 +318,67 @@ impl Application for CosmicCalculator {
         let spacing = cosmic::theme::active().cosmic().spacing;
 
         // Build the keypad column with more rows in scientific mode
-        let mut keypad = widget::column::with_capacity(
-            match self.mode {
-                Mode::Basic => 7,
-                Mode::Scientific => 11,
-            }
-        );
+        let mut keypad = widget::column::with_capacity(match self.mode {
+            Mode::Basic => 7,
+            Mode::Scientific => 11,
+        });
 
         // Scientific buttons at the top of the keypad
         if self.mode == Mode::Scientific {
             keypad = keypad
                 .push(
                     widget::row::with_capacity(4)
-                        .push(self.button(Message::Operator(Operator::Log), theme::Button::Standard))
+                        .push(
+                            self.button(Message::Operator(Operator::Log), theme::Button::Standard),
+                        )
                         .push(self.button(Message::Operator(Operator::Ln), theme::Button::Standard))
-                        .push(self.button(Message::Operator(Operator::Log2), theme::Button::Standard))
-                        .push(self.button(Message::Operator(Operator::Factorial), theme::Button::Standard))
+                        .push(
+                            self.button(Message::Operator(Operator::Log2), theme::Button::Standard),
+                        )
+                        .push(self.button(
+                            Message::Operator(Operator::Factorial),
+                            theme::Button::Standard,
+                        ))
                         .width(Length::Fill)
                         .height(Length::Fill)
                         .spacing(spacing.space_xs),
                 )
                 .push(
                     widget::row::with_capacity(4)
-                        .push(self.button(Message::Operator(Operator::Sin), theme::Button::Standard))
-                        .push(self.button(Message::Operator(Operator::Cos), theme::Button::Standard))
-                        .push(self.button(Message::Operator(Operator::Tan), theme::Button::Standard))
-                        .push(self.button(Message::Operator(Operator::Comma), theme::Button::Standard))
+                        .push(
+                            self.button(Message::Operator(Operator::Sin), theme::Button::Standard),
+                        )
+                        .push(
+                            self.button(Message::Operator(Operator::Cos), theme::Button::Standard),
+                        )
+                        .push(
+                            self.button(Message::Operator(Operator::Tan), theme::Button::Standard),
+                        )
+                        .push(
+                            self.button(
+                                Message::Operator(Operator::Comma),
+                                theme::Button::Standard,
+                            ),
+                        )
                         .width(Length::Fill)
                         .height(Length::Fill)
                         .spacing(spacing.space_xs),
                 )
                 .push(
                     widget::row::with_capacity(4)
-                        .push(self.button(Message::Operator(Operator::Asin), theme::Button::Standard))
-                        .push(self.button(Message::Operator(Operator::Acos), theme::Button::Standard))
-                        .push(self.button(Message::Operator(Operator::Atan), theme::Button::Standard))
-                        .push(self.button(Message::Operator(Operator::Reciprocal), theme::Button::Standard))
+                        .push(
+                            self.button(Message::Operator(Operator::Asin), theme::Button::Standard),
+                        )
+                        .push(
+                            self.button(Message::Operator(Operator::Acos), theme::Button::Standard),
+                        )
+                        .push(
+                            self.button(Message::Operator(Operator::Atan), theme::Button::Standard),
+                        )
+                        .push(self.button(
+                            Message::Operator(Operator::Reciprocal),
+                            theme::Button::Standard,
+                        ))
                         .width(Length::Fill)
                         .height(Length::Fill)
                         .spacing(spacing.space_xs),
@@ -370,9 +397,15 @@ impl Application for CosmicCalculator {
         keypad = keypad
             .push(
                 widget::row::with_capacity(4)
-                    .push(self.button(Message::Operator(Operator::Clear), theme::Button::Destructive))
+                    .push(self.button(
+                        Message::Operator(Operator::Clear),
+                        theme::Button::Destructive,
+                    ))
                     .push(self.button(Message::Operator(Operator::Negate), theme::Button::Standard))
-                    .push(self.button(Message::Operator(Operator::Modulus), theme::Button::Standard))
+                    .push(self.button(
+                        Message::Operator(Operator::Modulus),
+                        theme::Button::Standard,
+                    ))
                     .push(self.button(Message::Operator(Operator::Power), theme::Button::Suggested))
                     .width(Length::Fill)
                     .height(Length::Fill)
@@ -380,10 +413,22 @@ impl Application for CosmicCalculator {
             )
             .push(
                 widget::row::with_capacity(4)
-                    .push(self.button(Message::Operator(Operator::ParenthesesOpen), theme::Button::Standard))
-                    .push(self.button(Message::Operator(Operator::ParenthesesClose), theme::Button::Standard))
-                    .push(self.button(Message::Operator(Operator::SquareRoot), theme::Button::Standard))
-                    .push(self.button(Message::Operator(Operator::Divide), theme::Button::Suggested))
+                    .push(self.button(
+                        Message::Operator(Operator::ParenthesesOpen),
+                        theme::Button::Standard,
+                    ))
+                    .push(self.button(
+                        Message::Operator(Operator::ParenthesesClose),
+                        theme::Button::Standard,
+                    ))
+                    .push(self.button(
+                        Message::Operator(Operator::SquareRoot),
+                        theme::Button::Standard,
+                    ))
+                    .push(self.button(
+                        Message::Operator(Operator::Divide),
+                        theme::Button::Suggested,
+                    ))
                     .width(Length::Fill)
                     .height(Length::Fill)
                     .spacing(spacing.space_xs),
@@ -393,7 +438,10 @@ impl Application for CosmicCalculator {
                     .push(self.button(Message::Number(7.0), theme::Button::Text))
                     .push(self.button(Message::Number(8.0), theme::Button::Text))
                     .push(self.button(Message::Number(9.0), theme::Button::Text))
-                    .push(self.button(Message::Operator(Operator::Multiply), theme::Button::Suggested))
+                    .push(self.button(
+                        Message::Operator(Operator::Multiply),
+                        theme::Button::Suggested,
+                    ))
                     .width(Length::Fill)
                     .height(Length::Fill)
                     .spacing(spacing.space_xs),
@@ -403,7 +451,10 @@ impl Application for CosmicCalculator {
                     .push(self.button(Message::Number(4.0), theme::Button::Text))
                     .push(self.button(Message::Number(5.0), theme::Button::Text))
                     .push(self.button(Message::Number(6.0), theme::Button::Text))
-                    .push(self.button(Message::Operator(Operator::Subtract), theme::Button::Suggested))
+                    .push(self.button(
+                        Message::Operator(Operator::Subtract),
+                        theme::Button::Suggested,
+                    ))
                     .width(Length::Fill)
                     .height(Length::Fill)
                     .spacing(spacing.space_xs),
@@ -422,7 +473,10 @@ impl Application for CosmicCalculator {
                 widget::row::with_capacity(4)
                     .push(self.button(Message::Number(0.0), theme::Button::Text))
                     .push(self.button(Message::Operator(Operator::Point), theme::Button::Text))
-                    .push(self.button(Message::Operator(Operator::Backspace), theme::Button::Destructive))
+                    .push(self.button(
+                        Message::Operator(Operator::Backspace),
+                        theme::Button::Destructive,
+                    ))
                     .push(self.button(Message::Operator(Operator::Equal), theme::Button::Suggested))
                     .width(Length::Fill)
                     .height(Length::Fill)
@@ -487,14 +541,14 @@ impl Application for CosmicCalculator {
             Message::CloseToast(id) => self.toasts.remove(id),
             Message::ToggleContextPage(context_page) => {
                 if self.context_page == context_page {
-                    self.core.window.show_context = !self.core.window.show_context;
+                    self.core.toggle_show_context();
                 } else {
                     self.context_page = context_page;
-                    self.core.window.show_context = true;
+                    self.core.set_show_context(true);
                 }
             }
             Message::ToggleContextDrawer => {
-                self.core.window.show_context = !self.core.window.show_context;
+                self.core.toggle_show_context();
             }
             Message::SetDecimalComma(decimal_comma) => {
                 self.calculator.decimal_comma = decimal_comma;
@@ -690,14 +744,13 @@ impl Application for CosmicCalculator {
         Task::batch(tasks)
     }
 
-    fn context_drawer<'a>(&'a self) -> Option<context_drawer::ContextDrawer<'a, Self::Message>> {
-        Some(match self.context_page {
-            ContextPage::About => context_drawer::about(
-                &self.about,
-                |url| Message::Open(url.to_string()),
+    fn context_drawer<'a>(&'a self) -> widget::ContextDrawer<'a, Self::Message> {
+        match self.context_page {
+            ContextPage::About => widget::context_drawer(
+                widget::about(&self.about, |url| Message::Open(url.to_string())),
                 Message::ToggleContextDrawer,
             ),
-        })
+        }
     }
 
     fn subscription(&self) -> Subscription<Self::Message> {
@@ -706,7 +759,12 @@ impl Application for CosmicCalculator {
 
         let subscriptions = vec![
             event::listen_with(|event, status, _id| match event {
-                Event::Keyboard(KeyEvent::KeyPressed { key, modifiers, text, .. }) => match status {
+                Event::Keyboard(KeyEvent::KeyPressed {
+                    key,
+                    modifiers,
+                    text,
+                    ..
+                }) => match status {
                     event::Status::Ignored => {
                         Some(Message::Key(modifiers, key, text.map(|t| t.to_string())))
                     }
